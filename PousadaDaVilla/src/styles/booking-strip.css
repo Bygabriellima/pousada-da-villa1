@@ -1,0 +1,80 @@
+/* src/styles/booking-strip.css - Barra de reserva sob o header */
+#booking-strip {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #ececec;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+}
+
+#booking-strip .bs-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+#booking-strip label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #243746;
+  margin-bottom: 5px;
+}
+
+#booking-strip .bs-nights {
+  font-weight: 400;
+  color: #7a8794;
+}
+
+#booking-strip .bs-row {
+  display: flex;
+  gap: 8px;
+}
+
+#booking-strip input,
+#booking-strip select {
+  padding: 9px 10px;
+  border: 1px solid #d7dde2;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #243746;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+#booking-strip .bs-dates { flex: 1 1 300px; min-width: 250px; }
+#booking-strip .bs-dates input { flex: 1; min-width: 0; }
+#booking-strip .bs-guests { flex: 0 1 210px; min-width: 180px; }
+#booking-strip .bs-guests select { flex: 1; min-width: 0; }
+#booking-strip .bs-code { flex: 0 1 170px; min-width: 140px; }
+#booking-strip .bs-code input { width: 100%; }
+#booking-strip .bs-btn { flex: 0 0 auto; }
+
+#booking-strip #bs-search {
+  padding: 11px 34px;
+  background: var(--strip-btn-color, #0d9488);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter .2s ease;
+}
+
+#booking-strip #bs-search:hover { filter: brightness(.9); }
+
+@media (max-width: 768px) {
+  #booking-strip .bs-inner { gap: 10px; }
+  #booking-strip .bs-field { flex: 1 1 100% !important; min-width: 0; }
+  #booking-strip #bs-search { width: 100%; }
+}

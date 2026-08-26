@@ -1,0 +1,435 @@
+/* src/styles/localizacao-styles.css */
+:root {
+  --primary-color: #00817e;
+  --primary-light: #e0f7f6;
+  --primary-dark: #00635f;
+  --accent-color: #f8b400;
+  --text-color: #333;
+  --text-light: #666;
+  --background-light: #fff;
+  --background-dark: #f9f9f9;
+  --shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.05);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --transition-standard: all 0.3s ease;
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --font-family: 'Poppins', 'Helvetica', sans-serif;
+}
+
+.localizacao-page-container {
+  font-family: var(--font-family);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.hero-section {
+  position: relative;
+  height: 400px;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+
+
+.hero-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  max-width: 800px;
+  padding: 0 var(--spacing-md);
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  font-weight: 300;
+  margin-top: 0;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+  color: #ffffff !important; /* FORÇADO: Garante que o subtítulo seja branco */
+}
+
+.intro-section {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto var(--spacing-lg);
+  padding: 0 var(--spacing-md);
+}
+
+.intro-section h2 {
+  color: var(--primary-color);
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.divider {
+  height: 3px;
+  width: 80px;
+  background-color: var(--accent-color);
+  margin: var(--spacing-sm) auto;
+}
+
+.intro-section p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* Content Grid - Layout com Mapa */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin: 0 auto var(--spacing-lg);
+  padding: 0 var(--spacing-md);
+  max-width: 1400px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 380px 1fr !important; /* Info fixa à esquerda, mapa flex à direita */
+    align-items: stretch !important; /* Estica ambos os itens para mesma altura */
+  }
+}
+
+/* Location Info - Coluna da Esquerda */
+.location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Info Block Styles */
+.info-block {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid #eee;
+}
+
+.info-block-icon {
+  margin: 0 auto 1rem auto;
+  color: #00817e;
+  background-color: #e0f2f1;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-block-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 0.75rem 0;
+}
+
+.info-block-text {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.info-block-text strong {
+  color: #333;
+}
+
+/* Map Container - Coluna da Direita */
+.map-container {
+  width: 100% !important;
+  max-width: none !important; /* Remove a limitação do main.css */
+  height: 100%;
+  min-height: 500px; /* Altura mínima para mobile */
+  display: flex !important;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .map-container {
+    min-height: 100% !important; /* Ocupa 100% da altura disponível */
+    height: 100% !important;
+  }
+}
+
+.map-wrapper {
+  flex: 1 !important;
+  width: 100% !important;
+  max-width: none !important; /* Remove a limitação do main.css */
+  height: 100% !important;
+  min-height: 500px !important;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid #eee;
+}
+
+.map-wrapper iframe {
+  width: 100% !important;
+  max-width: none !important; /* Remove a limitação do main.css */
+  height: 100% !important;
+  min-height: 500px !important;
+  border: 0;
+  display: block !important;
+}
+
+@media (min-width: 1024px) {
+  .map-wrapper {
+    min-height: 600px !important;
+  }
+  
+  .map-wrapper iframe {
+    min-height: 600px !important;
+  }
+}
+
+/* Ajuste para telas muito grandes */
+@media (min-width: 1400px) {
+  .map-wrapper {
+    min-height: 700px !important;
+  }
+  
+  .map-wrapper iframe {
+    min-height: 700px !important;
+  }
+}
+
+
+.localizacao-page-container .photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.7), transparent);
+  padding: 2.5rem 1rem 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.localizacao-page-container .photo-card:hover .photo-caption {
+  opacity: 1;
+}
+
+.localizacao-page-container .photo-caption p {
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.localizacao-page-container .modal-caption {
+  padding: 1.5rem;
+  background: rgba(0,0,0,0.8);
+  text-align: center;
+}
+
+.localizacao-page-container .modal-caption p {
+  color: white;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .quartos-gallery .gallery-item-caption,
+  .localizacao-page-container .photo-caption {
+    opacity: 1; /* Sempre visível no mobile */
+    background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8), transparent);
+  }
+  
+  .quartos-gallery .gallery-item-caption span,
+  .localizacao-page-container .photo-caption p {
+    font-size: 0.85rem;
+  }
+  
+  .pousada-gallery .image-caption {
+    font-size: 0.85rem;
+    min-height: 50px;
+    padding: 0.75rem;
+  }
+  
+  .modal-caption,
+  .modal-description p {
+    font-size: 0.9rem !important;
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .quartos-gallery .gallery-item-caption span,
+  .localizacao-page-container .photo-caption p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Seção de fotos e transporte (mantidas como estavam) */
+.photos-section {
+  padding: var(--spacing-lg) var(--spacing-md);
+  background-color: var(--background-dark);
+}
+
+.photos-section h2 {
+  text-align: center;
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.photo-card {
+  position: relative;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  background-color: var(--background-light);
+  transition: var(--transition-standard);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: var(--transition-standard);
+}
+
+.photo-caption {
+  padding: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.transportation-section {
+  padding: var(--spacing-lg) var(--spacing-md);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.transportation-section h2 {
+  text-align: center;
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.transport-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.transport-card {
+  background-color: var(--background-light);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.transport-icon {
+  margin: 0 auto 1rem;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+}
+
+/* Adicione este código ao seu arquivo localizacao-styles.css */
+
+/* === NOVOS ESTILOS PARA OS BLOCOS DE INFORMAÇÃO === */
+.info-block {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid #eee;
+}
+
+.info-block-icon {
+  margin: 0 auto 1rem auto;
+  color: #00817e; /* Cor do ícone */
+  background-color: #e0f2f1; /* Fundo do ícone */
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-block-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333; /* Cor do título */
+  margin: 0 0 0.75rem 0;
+}
+
+.info-block-text {
+  font-size: 1.1rem;
+  color: #666; /* Cor do texto */
+  line-height: 1.6;
+  margin: 0;
+}
+
+.info-block-text strong {
+  color: #333; /* Cor do texto em negrito */
+}
+/* === FIM DOS NOVOS ESTILOS === */

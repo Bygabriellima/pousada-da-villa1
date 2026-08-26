@@ -1,0 +1,36 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ================================================
+   WIDGET ASKSUITE - CORRIGIDO
+   Aplica apenas no container raiz, NUNCA nos filhos (*)
+   para não quebrar o layout interno do chat
+   ================================================ */
+
+#ask-chat-container,
+#ask-chat-container-bubble,
+.asksuite-chat-iframe,
+iframe[src*="asksuite"] {
+  z-index: 999999 !important;
+  max-width: none !important;
+  width: auto !important;
+  overflow: visible !important;
+}
+
+@media (max-width: 768px) {
+  #ask-chat-container {
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+}

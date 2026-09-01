@@ -8,6 +8,7 @@ import DynamicStyles from './components/DynamicStyles';
 import Header from './components/Header';
 import BookingStrip from './components/BookingStrip';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 import { X } from 'lucide-react'; // 🔥 IMPORTAÇÃO DO ÍCONE ADICIONADA
 
 // Páginas Públicas
@@ -44,16 +45,6 @@ function App() {
   const [showCookieBanner, setShowCookieBanner] = useState(false);
 
   useEffect(() => {
-    // Injeção do Chatbot Asksuite
-    const scriptId = 'script-infochat';
-    if (!document.getElementById(scriptId)) {
-      const script = document.createElement('script');
-      script.id = scriptId;
-      script.src = 'https://cdn.asksuite.com/infochat.js?dataConfig=https://control.asksuite.com/api/companies/pousada-da-villa';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-
     // Lógica para mostrar o banner inicial se não estiver aceito
     if (!cookiesAccepted) {
       const timer = setTimeout(() => setShowCookieBanner(true), 1000);
@@ -77,24 +68,8 @@ function App() {
       <PagesProvider>
         <DynamicStyles />
         
-        {/* 🔥 ESCUDO TRANSPARENTE SOBRE O CHAT DO ASKSUIITE */}
-        {!cookiesAccepted && (
-          <div 
-            onClick={() => setShowCookieBanner(true)}
-            style={{
-              position: 'fixed',
-              bottom: '15px', 
-              right: '15px',
-              width: '70px', // Tamanho aproximado da bolinha do bot
-              height: '70px',
-              zIndex: 2147483647, // Garante que fica acima do iframe do chat
-              cursor: 'pointer',
-              borderRadius: '50%',
-              backgroundColor: 'transparent' // Totalmente invisível
-            }}
-            title="Aceite os cookies para iniciar o chat"
-          />
-        )}
+        {/* 🔥 BOTÃO FLUTUANTE DE WHATSAPP (todas as páginas) */}
+        <WhatsAppButton />
 
         {/* 🔥 BANNER DE COOKIES GLOBAL */}
         {showCookieBanner && (
@@ -102,7 +77,7 @@ function App() {
             <div className="cookie-consent-banner">
               <div className="cookie-content">
                 <h3>Aviso de Cookies</h3>
-                <p>Utilizamos cookies para oferecer a melhor experiência em nosso site e habilitar o atendimento via chat. Ao continuar, você concorda com o uso.</p>
+                <p>Utilizamos cookies para oferecer a melhor experiência em nosso site. Ao continuar, você concorda com o uso.</p>
               </div>
               <div className="cookie-actions">
                 <button onClick={handleAcceptCookies} className="cookie-btn-accept">Aceitar</button>

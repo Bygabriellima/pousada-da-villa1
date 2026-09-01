@@ -13,24 +13,65 @@ code {
 }
 
 /* ================================================
-   WIDGET ASKSUITE - CORRIGIDO
-   Aplica apenas no container raiz, NUNCA nos filhos (*)
-   para não quebrar o layout interno do chat
+   BOTÃO FLUTUANTE DE WHATSAPP
+   Presente em todas as páginas do site
    ================================================ */
 
-#ask-chat-container,
-#ask-chat-container-bubble,
-.asksuite-chat-iframe,
-iframe[src*="asksuite"] {
-  z-index: 999999 !important;
-  max-width: none !important;
-  width: auto !important;
-  overflow: visible !important;
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background-color: #1ebe5b;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.whatsapp-float-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+/* O número fica apenas para leitores de tela (aria-label/title mostram no hover) */
+.whatsapp-float-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 768px) {
-  #ask-chat-container {
-    bottom: 20px !important;
-    right: 20px !important;
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .whatsapp-float-icon {
+    width: 32px;
+    height: 32px;
   }
 }
